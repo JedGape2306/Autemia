@@ -1,0 +1,157 @@
+{
+  "name": "Autemia Tech - Orquestador WhatsApp Cloud API & Mostrador PWA",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "webhook",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "node-webhook-meta",
+      "name": "1. Webhook Meta Cloud API",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+        "rules": {
+          "rules": [
+            {
+              "value2": "apartar",
+              "operation": "contains"
+            },
+            {
+              "value2": "catalogo",
+              "operation": "contains"
+            },
+            {
+              "value2": "stock",
+              "operation": "contains"
+            }
+          ]
+        }
+      },
+      "id": "node-switch-router",
+      "name": "2. Switch Router (Intenciones)",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM procesar_apartado_atomico($1, $2, $3, $4);",
+        "additionalFields": {
+          "queryParams": "={{$json.sender_name}}, {{$json.sender_phone}}, {{$json.sku}}, 1"
+        }
+      },
+      "id": "node-postgres-acid",
+      "name": "3. PostgreSQL 16 (Lock ACID)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        680,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{$env.WHATSAPP_PHONE_ID}}/messages",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.sender_phone}}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\"text\": \"{{$json.mensaje_confirmacion}}\"}\n  }\n}"
+      },
+      "id": "node-emisor-meta",
+      "name": "4. Emisor WhatsApp (Meta Cloud)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "sheetId": "1g9CosmeticosVallesSpreadsheetId",
+        "range": "Inventario!A2:H7"
+      },
+      "id": "node-disparo-pwa-sheets",
+      "name": "5. Disparo PWA (SSE) y Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1120,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "1. Webhook Meta Cloud API": {
+      "main": [
+        [
+          {
+            "node": "2. Switch Router (Intenciones)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Switch Router (Intenciones)": {
+      "main": [
+        [
+          {
+            "node": "3. PostgreSQL 16 (Lock ACID)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4. Emisor WhatsApp (Meta Cloud)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. PostgreSQL 16 (Lock ACID)": {
+      "main": [
+        [
+          {
+            "node": "4. Emisor WhatsApp (Meta Cloud)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Emisor WhatsApp (Meta Cloud)": {
+      "main": [
+        [
+          {
+            "node": "5. Disparo PWA (SSE) y Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

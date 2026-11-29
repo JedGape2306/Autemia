@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piloto Autemia · Cosméticos Valles / Divas Accesorios</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulse-node {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(107, 29, 47, 0.4); }
+      50% { transform: scale(1.02); box-shadow: 0 0 15px 4px rgba(107, 29, 47, 0.7); }
+    }
+    .node-active {
+      animation: pulse-node 1.2s infinite;
+      border-color: #6B1D2F !important;
+      background-color: #FDF2F4 !important;
+    }
+    @keyframes slide-in-top {
+      0% { transform: translateY(-20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-down {
+      animation: slide-in-top 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes highlight-glow {
+      0% { background-color: #D1FAE5; transform: scale(1.02); }
+      50% { background-color: #A7F3D0; }
+      100% { background-color: white; transform: scale(1); }
+    }
+    .card-highlight {
+      animation: highlight-glow 2.5s ease-out forwards;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .btn-red-gradient {
+      background: linear-gradient(180deg, #E11D48 0%, #BE123C 100%);
+      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.35);
+    }
+    .btn-red-gradient:hover {
+      background: linear-gradient(180deg, #F43F5E 0%, #E11D48 100%);
+    }
+  
+    /* DISTRIBUCIÓN EXACTA DE 3 COLUMNAS EN PANTALLAS GRANDES (EVITA COLUMNAS ESTRECHAS O ESPACIOS VACÍOS) */
+    @media (min-width: 1024px) {
+      .ecosystem-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.75rem !important;
+      }
+      .ecosystem-grid > section {
+        width: 100% !important;
+        min-width: 0 !important;
+        grid-column: span 1 !important;
+      }
+    }
+
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased h-full flex flex-col font-sans select-none">
+
+  <!-- TOP BAR: GOBERNANZA, SELECTOR DE VISTAS Y OBJETIVOS -->
+  <header class="bg-[#1B365D] text-white px-3 sm:px-4 py-2 shadow-md flex flex-wrap items-center justify-between border-b border-slate-700 shrink-0 gap-2">
+    <div class="flex items-center space-x-2.5">
+      <div class="w-8 h-8 rounded-lg bg-pink-500/20 border border-pink-400 flex items-center justify-center font-bold text-pink-300 text-lg">💄</div>
+      <div>
+        <h1 class="text-xs sm:text-sm font-bold tracking-wide flex items-center gap-1.5">
+          AUTEMIA TECH SOLUTIONS · PILOTO EN VIVO
+          <span class="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full font-mono">SINCRONIZACIÓN EN VIVO</span>
+        </h1>
+        <p class="text-[10px] text-slate-300 hidden sm:block">Cosméticos Valles / Divas Accesorios · WhatsApp ➔ n8n ➔ Terminal PWA (Tiempo Real)</p>
+      </div>
+    </div>
+    
+    <!-- Selector de Vistas / Enfoque -->
+    <div class="flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-lg border border-slate-700 text-[11px] font-medium">
+      <button id="viewBtnAll" onclick="setViewMode('all')" class="px-2 py-1 rounded bg-[#2E5B88] text-white font-bold transition flex items-center gap-1">
+        <span>🖥️</span> <span class="hidden md:inline">Vista</span> Triple
+      </button>
+      <button id="viewBtnPwa" onclick="setViewMode('pwa')" class="px-2 py-1 rounded text-slate-300 hover:text-white transition flex items-center gap-1">
+        <span>👝</span> <span class="hidden md:inline">Solo</span> PWA
+      </button>
+      <button id="viewBtnN8n" onclick="setViewMode('n8n')" class="px-2 py-1 rounded text-slate-300 hover:text-white transition flex items-center gap-1">
+        <span>⚙️</span> <span class="hidden md:inline">Solo</span> n8n
+      </button>
+      <button id="viewBtnWa" onclick="setViewMode('wa')" class="px-2 py-1 rounded text-slate-300 hover:text-white transition flex items-center gap-1">
+        <span>💬</span> <span class="hidden md:inline">Solo</span> WhatsApp
+      </button>
+    </div>
+
+    <!-- Botón Objetivos -->
+    <div class="flex items-center space-x-2 text-[11px]">
+      <button onclick="toggleObjetivosModal()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded text-[11px] flex items-center gap-1 transition">
+        <span>🎯 Ver Objetivos</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE CONTENEDOR: 3 COLUMNAS BALANCEADAS (4 + 4 + 4 = 12) -->
+  <main id="mainGrid" class="flex-1 p-2 sm:p-3 ecosystem-grid grid grid-cols-1 lg:grid-cols-3 gap-3 overflow-hidden min-h-0">
+    
+    <!-- ======================================================== -->
+    <!-- COLUMNA 1: PILOTO PWA MOSTRADOR (FIEL AL MAQUETADO PREVIO) -->
+    <!-- ======================================================== -->
+    <section id="panelPWA" class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300 relative">
+      
+      <!-- BANNER DE ALERTA REACTIVA EN TIEMPO REAL -->
+      <div id="alertaApartadoEnVivo" class="hidden absolute top-14 left-2 right-2 z-40 bg-emerald-600 text-white p-2.5 rounded-xl shadow-2xl border-2 border-emerald-300 animate-slide-down flex items-start justify-between">
+        <div class="flex items-start gap-2">
+          <span class="text-xl">🔔</span>
+          <div>
+            <p class="font-bold text-xs leading-tight flex items-center gap-1.5">
+              <span>¡NUEVO APARTADO EN TIEMPO REAL!</span>
+              <span class="bg-emerald-900 text-emerald-200 text-[10px] px-1.5 py-0.2 rounded font-mono font-bold" id="toastFolio">#AP-496</span>
+            </p>
+            <p class="text-[11px] text-emerald-100 mt-0.5" id="toastTexto">Mariana López apartó 1x Base Fit Me 120 por WhatsApp.</p>
+            <p class="text-[10px] text-emerald-200 font-mono mt-0.5">El stock disponible bajó de 3 a 2 pzas automáticamente.</p>
+          </div>
+        </div>
+        <button onclick="cerrarToastApartado()" class="text-white hover:text-emerald-200 text-sm font-bold ml-2">✕</button>
+      </div>
+
+      <!-- HEADER VINOTINTO DE LA PWA (EXACTO AL DOCUMENTO ANTERIOR) -->
+      <div class="bg-[#6B1D2F] text-white p-3 shrink-0 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="text-xl">💄</span>
+            <h2 class="text-sm font-bold tracking-wide">Cosméticos Valles</h2>
+          </div>
+          <div class="bg-emerald-900/60 border border-emerald-400/40 px-2 py-0.5 rounded-full text-[10px] font-mono text-emerald-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Docker n8n: 100%
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-pink-200 mt-1 font-sans">
+          <span class="flex items-center gap-1">
+            <span>👤</span> Encargada: <strong class="text-white">Paola Morales (Matutino)</strong>
+          </span>
+          <span class="flex items-center gap-1">
+            <span>📍</span> Cd. Valles
+          </span>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS DE NAVEGACIÓN PWA -->
+      <div class="flex bg-slate-100 p-1 border-b border-slate-200 text-xs shrink-0 font-medium">
+        <button id="pwaTabBtn1" onclick="switchPwaTab(1)" class="flex-1 py-1.5 rounded-lg bg-white shadow-sm text-[#6B1D2F] font-bold text-center transition flex items-center justify-center gap-1.5">
+          <span>👝</span> Registrar Venta
+        </button>
+        <button id="pwaTabBtn2" onclick="switchPwaTab(2)" class="flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-center transition flex items-center justify-center gap-1.5 relative">
+          <span>📦</span> Apartados WhatsApp
+          <span id="badgeApartadosPWA" class="bg-[#BE123C] text-white text-[9px] px-1.5 py-0.2 rounded-full font-bold transition-all">3</span>
+        </button>
+        <button id="pwaTabBtn3" onclick="switchPwaTab(3)" class="flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-center transition flex items-center justify-center gap-1.5">
+          <span>📊</span> Hoja Sheets
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1.1: VENTA RÁPIDA DE MOSTRADOR (2 TOQUES) -->
+      <div id="pwaTabContent1" class="flex-1 p-3 overflow-y-auto space-y-3 custom-scroll">
+        
+        <!-- Buscador con botón Barcode -->
+        <div>
+          <label class="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">BUSCAR PRODUCTO O TONO:</label>
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">🔍</span>
+              <input id="pwaSearchInput" type="text" value="Base Fit Me 120" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium focus:bg-white focus:outline-none focus:border-[#6B1D2F]">
+            </div>
+            <button onclick="alert('Lector de Código de Barras activo mediante cámara móvil PWA.')" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1">
+              <span>📷</span> Barcode
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta del Producto Seleccionado (Fiel al Mockup Original) -->
+        <div id="productoCard" class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-2 transition-all">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-[#9D174D] uppercase">MAYBELLINE NEW YORK</p>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Base Líquida Fit Me Matte + Poreless</h3>
+            </div>
+            <span class="text-base font-extrabold text-slate-900 font-mono">$219.00</span>
+          </div>
+
+          <!-- Swatch Tono -->
+          <div class="flex items-center gap-2 bg-amber-50/70 border border-amber-200/60 rounded-full px-2.5 py-1 w-fit">
+            <span class="w-3.5 h-3.5 rounded-full border border-black/10 inline-block" style="background-color: #D8A679;"></span>
+            <span class="text-[11px] font-medium text-amber-950">Tono 120 Classic Ivory (Piel Clara / Neutra)</span>
+          </div>
+
+          <!-- Disponibilidad y SKU -->
+          <div class="flex justify-between items-center pt-1 text-[11px]">
+            <span id="pwaCardStockBadge" class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5 transition-all">
+              <span id="pwaCardStockDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="pwaCardStockDisp">3 piezas disponibles</span>
+            </span>
+            <span class="text-slate-400 font-mono text-[10px]">SKU: MAY-F120</span>
+          </div>
+        </div>
+
+        <!-- Stepper de Cantidad -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
+          <span class="text-slate-700 font-medium">Cantidad a descontar:</span>
+          <div class="flex items-center space-x-3">
+            <button onclick="cambiarCantidadPWA(-1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center">-</button>
+            <span id="pwaCantidadVal" class="font-bold text-sm font-mono w-4 text-center">1</span>
+            <button onclick="cambiarCantidadPWA(1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 flex items-center justify-center">+</button>
+          </div>
+        </div>
+
+        <!-- Botón Gigante de Salida de Mostrador (-1) -->
+        <button onclick="registrarSalidaMostrador()" class="w-full btn-red-gradient text-white py-3 px-4 rounded-xl font-bold text-xs sm:text-sm tracking-wide uppercase flex items-center justify-center gap-2 active:scale-98 transition">
+          <span class="w-3 h-3 rounded-full bg-white/30 animate-pulse"></span>
+          <span>REGISTRAR SALIDA DE MOSTRADOR (<span id="btnReducirQty">-1</span>)</span>
+        </button>
+
+        <!-- Últimas Salidas de Hoy (Turno) -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center text-[10px] font-bold text-slate-500 mb-1.5">
+            <span>ÚLTIMAS SALIDAS DE HOY (TURNO)</span>
+            <span class="text-emerald-700 font-mono">GOOGLE SHEETS: SINCRONIZADO</span>
+          </div>
+          <div id="listaUltimasSalidas" class="space-y-1.5 text-[11px] font-mono">
+            <div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border border-slate-100">
+              <span class="text-slate-400">10:14 AM</span>
+              <span class="text-slate-700 font-sans">Labial Matte Tinta Bissú #04</span>
+              <span class="text-rose-600 font-bold bg-rose-50 px-1.5 py-0.2 rounded">-1 pz</span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border border-slate-100">
+              <span class="text-slate-400">09:48 AM</span>
+              <span class="text-slate-700 font-sans">Polvo Compacto Duo Yuya Tono 01</span>
+              <span class="text-rose-600 font-bold bg-rose-50 px-1.5 py-0.2 rounded">-1 pz</span>
+            </div>
+            <div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border border-slate-100">
+              <span class="text-slate-400">09:20 AM</span>
+              <span class="text-slate-700 font-sans">Máscara 4 en 1 Prosa Negro</span>
+              <span class="text-rose-600 font-bold bg-rose-50 px-1.5 py-0.2 rounded">-2 pzs</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PESTAÑA 1.2: CONTROL DE APARTADOS WEB (WHATSAPP) -->
+      <div id="pwaTabContent2" class="hidden flex-1 p-3 overflow-y-auto space-y-2.5 custom-scroll">
+        
+        <!-- Chips de Filtro con Contadores Dinámicos -->
+        <div class="flex gap-1.5 text-[11px]">
+          <button id="chipFiltroTodos" onclick="filtrarApartados('todos')" class="px-2.5 py-1 rounded-full bg-[#6B1D2F] text-white font-medium shadow-sm transition">
+            Todos (<span id="countTodos" class="font-bold">3</span>)
+          </button>
+          <button id="chipFiltroExp" onclick="filtrarApartados('expirar')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition">
+            ⚠️ Por Expirar (<span id="countPorExpirar" class="font-bold">1</span>)
+          </button>
+          <button id="chipFiltroRec" onclick="filtrarApartados('recientes')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition">
+            Recientes (<span id="countRecientes" class="font-bold">2</span>)
+          </button>
+        </div>
+
+        <!-- Buscador de Apartado -->
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">🔍</span>
+          <input id="searchApartadoInput" type="text" placeholder="Buscar por código #AP o nombre de clienta..." oninput="buscarApartadosTexto()" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-[#6B1D2F]">
+        </div>
+
+        <!-- Lista de Tarjetas de Apartados -->
+        <div id="contenedorApartadosPWA" class="space-y-2">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+      </div>
+
+      <!-- PESTAÑA 1.3: HOJA GOOGLE SHEETS EN VIVO -->
+      <div id="pwaTabContent3" class="hidden flex-1 p-2 overflow-y-auto space-y-2 custom-scroll text-xs">
+        <div class="flex justify-between items-center px-1">
+          <span class="font-bold text-[11px] text-slate-700">HOJA MAESTRA DE CONTROL (GOOGLE SHEETS)</span>
+          <span class="text-[10px] text-blue-700 font-mono font-bold">=MAX(0, F - G)</span>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse text-[10px]">
+            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 font-mono">
+              <tr>
+                <th class="p-1.5">SKU</th>
+                <th class="p-1.5">Marca</th>
+                <th class="p-1.5">Producto</th>
+                <th class="p-1.5">Tono</th>
+                <th class="p-1.5 text-right">Precio</th>
+                <th class="p-1.5 text-center bg-blue-50 text-blue-900" title="Stock Físico (Editable)">F (Físico)</th>
+                <th class="p-1.5 text-center bg-amber-50 text-amber-900" title="Apartados Web (Protegida)">G (Apart)</th>
+                <th class="p-1.5 text-center bg-emerald-50 text-emerald-900" title="Disp. Bot =MAX(0, F-G)">H (Disp)</th>
+                <th class="p-1.5 text-center">Semáforo</th>
+              </tr>
+            </thead>
+            <tbody id="tablaSheetsBody" class="divide-y divide-slate-100 font-mono">
+              <!-- Renderizado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+        <div class="p-2 bg-slate-50 border border-slate-200 rounded text-[10px] text-slate-600 space-y-0.5">
+          <p>• <strong>F (Stock Físico):</strong> Conteo real en anaqueles de mostrador.</p>
+          <p>• <strong>G (Apartados Web):</strong> Actualizado por n8n al confirmar reservas en WhatsApp.</p>
+          <p>• <strong>H (Disp. Bot):</strong> Piezas que el chatbot tiene permiso de vender.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- COLUMNA 2: MOTOR DE INTEGRACIÓN n8n (WORKFLOW EN VIVO) -->
+    <!-- ======================================================== -->
+    <section id="panelN8N" class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300">
+      <div class="bg-[#2E5B88] text-white p-3 flex items-center justify-between shrink-0 shadow-sm">
+        <div>
+          <h2 class="text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-blue-300"></span>
+            WORKFLOW n8n · MIDDLEWARE
+          </h2>
+          <p class="text-[9px] text-blue-200 font-mono">Meta Cloud API ➔ PostgreSQL ➔ PWA Mostrador</p>
+        </div>
+        <span class="text-[9px] bg-blue-950/60 px-1.5 py-0.5 rounded font-mono text-blue-200">Docker Local</span>
+      </div>
+
+      <!-- Diagrama de Nodos n8n -->
+      <div class="flex-1 p-3 overflow-y-auto space-y-2.5 bg-slate-50 custom-scroll text-xs">
+        
+        <!-- Nodo 1: Webhook -->
+        <div id="n8n-node-1" class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm transition-all duration-300">
+          <div class="flex justify-between items-center mb-0.5">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> 1. Webhook Meta Cloud API
+            </span>
+            <span class="text-[9px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">POST /webhook</span>
+          </div>
+          <p class="text-[10px] text-slate-500">Recibe evento JSON cifrado con firma HMAC SHA-256 desde los servidores de Meta.</p>
+        </div>
+
+        <div class="text-center text-slate-400 text-xs -my-1">↓</div>
+
+        <!-- Nodo 2: Router -->
+        <div id="n8n-node-2" class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm transition-all duration-300">
+          <div class="flex justify-between items-center mb-0.5">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-400"></span> 2. Switch Router de Intenciones
+            </span>
+            <span class="text-[9px] font-mono text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded font-bold">Clasificación</span>
+          </div>
+          <p class="text-[10px] text-slate-500">Detecta intención: Consulta de Stock, Catálogo PDF o Reserva de Apartado.</p>
+        </div>
+
+        <div class="text-center text-slate-400 text-xs -my-1">↓</div>
+
+        <!-- Nodo 3: PostgreSQL ACID -->
+        <div id="n8n-node-3" class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm transition-all duration-300">
+          <div class="flex justify-between items-center mb-0.5">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span> 3. PostgreSQL 16 (Transacción ACID)
+            </span>
+            <span class="text-[9px] font-mono text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-bold">SELECT FOR UPDATE</span>
+          </div>
+          <p class="text-[10px] text-slate-500">Bloquea registro a nivel de fila y asegura cero sobreventas en tonos populares.</p>
+        </div>
+
+        <div class="text-center text-slate-400 text-xs -my-1">↓</div>
+
+        <!-- Nodo 4: Meta Outbound -->
+        <div id="n8n-node-4" class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm transition-all duration-300">
+          <div class="flex justify-between items-center mb-0.5">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 4. Emisor WhatsApp (Respuesta)
+            </span>
+            <span class="text-[9px] font-mono text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">&lt; 2s SLA</span>
+          </div>
+          <p class="text-[10px] text-slate-500">Responde con botones interactivos y código #AP-XXXX generado automáticamente.</p>
+        </div>
+
+        <div class="text-center text-slate-400 text-xs -my-1">↓</div>
+
+        <!-- Nodo 5: Broadcast PWA & Sheets -->
+        <div id="n8n-node-5" class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm transition-all duration-300">
+          <div class="flex justify-between items-center mb-0.5">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> 5. Disparo PWA y Google Sheets
+            </span>
+            <span class="text-[9px] font-mono text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded font-bold">SSE / Event</span>
+          </div>
+          <p class="text-[10px] text-slate-500">Inyecta apartado al celular del mostrador y actualiza columna G en la Hoja de Control.</p>
+        </div>
+
+      </div>
+
+      <!-- Consola JSON en Vivo -->
+      <div class="bg-slate-900 text-slate-200 p-2.5 font-mono text-[9px] border-t border-slate-800 shrink-0">
+        <div class="flex justify-between items-center text-slate-400 border-b border-slate-800 pb-1 mb-1">
+          <span>EVENTO N8N EN VIVO:</span>
+          <span id="n8nStatusText" class="text-emerald-400 font-bold">ESCUCHANDO</span>
+        </div>
+        <pre id="n8nPayloadBox" class="text-emerald-300 custom-scroll overflow-x-auto max-h-16 whitespace-pre leading-tight">{ "status": "idle", "worker": "active", "db": "connected" }</pre>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- COLUMNA 3: SIMULADOR WHATSAPP DE LA CLIENTA (AMPLIO Y FIEL) -->
+    <!-- ======================================================== -->
+    <section id="panelWA" class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300">
+      
+      <!-- Header de WhatsApp Oficial -->
+      <div class="bg-[#075E54] text-white p-3 flex items-center justify-between shrink-0 shadow-sm">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-full bg-[#BE123C] text-white flex items-center justify-center font-bold text-sm border-2 border-white/40 shadow-inner">DA</div>
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold leading-tight flex items-center gap-1">
+              Divas Accesorios 💄
+              <svg class="w-3.5 h-3.5 text-blue-300 fill-current inline" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </h2>
+            <p class="text-[10px] text-emerald-200 font-mono">En línea · Cuenta WhatsApp Meta</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] bg-[#128C7E] px-2 py-0.5 rounded text-white font-mono">&lt; 2s SLA</span>
+          <button onclick="reiniciarChatWA()" title="Reiniciar chat" class="text-xs bg-white/10 hover:bg-white/20 p-1.5 rounded transition">🔄</button>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE PRUEBA RÁPIDA SUPERIOR -->
+      <div class="bg-amber-100 border-b border-amber-200 p-2 text-center shrink-0">
+        <button onclick="enviarMensajeWA('¡Sí, apartar Base Fit Me Tono 120 por 24h!')" class="w-full bg-[#128C7E] hover:bg-[#075E54] text-white font-bold text-xs py-1.5 px-3 rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition active:scale-98">
+          <span>⚡ Clic directo:</span>
+          <span>Apartar Base Fit Me 120</span>
+          <span>➔</span>
+        </button>
+      </div>
+
+      <!-- Historial de Chat -->
+      <div id="waChatHistory" class="flex-1 p-3 overflow-y-auto space-y-2.5 bg-[#EFEAE2] custom-scroll text-xs">
+        
+        <!-- Saludo Inicial -->
+        <div class="flex justify-start">
+          <div class="bg-white rounded-lg rounded-tl-none p-3 max-w-[90%] shadow-sm border border-slate-200 space-y-2">
+            <p class="text-slate-800 leading-relaxed text-xs">
+              👋 ¡Hola! Bienvenida a <strong>Divas Accesorios</strong>. Soy tu asistente virtual inteligente.<br>
+              ¿Cómo puedo ayudarte hoy con tus cosméticos favoritos?
+            </p>
+            
+            <!-- Botones Interactivos WhatsApp -->
+            <div class="pt-1 border-t border-slate-100 flex flex-col gap-1.5">
+              <button onclick="enviarMensajeWA('¿Tienen la Base Fit Me Tono 120?')" class="w-full text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 py-1.5 px-2.5 rounded-lg text-xs font-medium flex justify-between items-center transition shadow-xs">
+                <span class="flex items-center gap-1.5">
+                  <span>🧴</span> 1. Consultar Base Fit Me 120
+                </span>
+                <span class="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 font-bold">Stock</span>
+              </button>
+
+              <button onclick="enviarMensajeWA('Ver Catálogo Digital en PDF')" class="w-full text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 py-1.5 px-2.5 rounded-lg text-xs font-medium flex justify-between items-center transition shadow-xs">
+                <span class="flex items-center gap-1.5">
+                  <span>📖</span> 2. Ver Catálogo PDF (&lt;2.5 MB)
+                </span>
+                <span class="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200 font-bold">PDF</span>
+              </button>
+
+              <button onclick="enviarMensajeWA('¿Dónde están ubicados en Valles?')" class="w-full text-left bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 py-1.5 px-2.5 rounded-lg text-xs font-medium flex justify-between items-center transition shadow-xs">
+                <span class="flex items-center gap-1.5">
+                  <span>📍</span> 3. Ubicación y Horarios
+                </span>
+                <span class="text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.2 rounded font-medium">Info</span>
+              </button>
+            </div>
+
+            <div class="text-[9px] text-slate-400 text-right font-mono mt-1">11:00 AM ✓✓</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Input de WhatsApp -->
+      <div class="p-2 bg-[#F0F2F5] border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <input id="waInputText" type="text" placeholder="Escribe un mensaje o tono..." onkeydown="if(event.key==='Enter') enviarMensajeUsuarioWA()" class="flex-1 bg-white border border-slate-300 rounded-full px-3.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600 shadow-inner">
+        <button onclick="enviarMensajeUsuarioWA()" class="w-8 h-8 rounded-full bg-[#128C7E] hover:bg-[#075E54] text-white flex items-center justify-center text-xs shadow transition">
+          ➤
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODAL DE ALINEACIÓN CON OBJETIVOS (SECCIÓN 3) -->
+  <!-- ======================================================== -->
+  <div id="modalObjetivos" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-[#1B365D] text-white p-3.5 flex justify-between items-center">
+        <div>
+          <h3 class="font-bold text-sm">3. ALINEACIÓN ESTRICTA CON LOS OBJETIVOS DEL PROYECTO</h3>
+          <p class="text-[11px] text-slate-300">Trazabilidad entre las funciones del piloto y los requerimientos aprobados</p>
+        </div>
+        <button onclick="toggleObjetivosModal()" class="text-white hover:text-slate-300 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-3 text-xs leading-relaxed custom-scroll">
+        
+        <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-xl">
+          <h4 class="font-bold text-blue-900 mb-0.5">3.1 Objetivo General:</h4>
+          <p class="text-blue-800">Diseñar e implementar en Autemia una solución modular de automatización y chatbots que permita optimizar la atención al cliente mediante flujos conversacionales, integración de APIs, almacenamiento de información y despliegue en infraestructura cloud.</p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">3.2 Objetivos Específicos y Evidencia en este Piloto:</h4>
+          
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="font-bold text-slate-900">1. Reducir los tiempos de respuesta en la atención digital al cliente:</p>
+            <p class="text-slate-600">El chatbot de WhatsApp responde consultas de stock por tono en <strong>&lt; 2 segundos</strong> (nodo 4 de n8n), eliminando la dependencia manual de las vendedoras.</p>
+          </div>
+
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="font-bold text-slate-900">2. Disminuir la carga operativa generada por tareas repetitivas:</p>
+            <p class="text-slate-600">La Terminal PWA descuenta inventario en mostrador en <strong>2 toques (&lt; 4 segundos)</strong> con el botón rojo de salida, y genera códigos alfanuméricos <code>#AP-XXXX</code> automáticos sin libretas de papel.</p>
+          </div>
+
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="font-bold text-slate-900">3. Integrar y centralizar la información (evitar dispersión de datos):</p>
+            <p class="text-slate-600">PostgreSQL actúa como <em>Single Source of Truth</em> con transacciones ACID (<code>SELECT FOR UPDATE</code>), sincronizado bidireccionalmente con Google Sheets mediante la fórmula matemática protegida <code>=MAX(0, F - G)</code>.</p>
+          </div>
+
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="font-bold text-slate-900">4. Solución tecnológica escalable, mantenible y desplegable en la nube:</p>
+            <p class="text-slate-600">Arquitectura basada en Docker Compose y Cloudflare Tunnels (Zero Trust) sin costos mensuales de hosting (<strong>$0.00 MXN de OPEX</strong>) y tolerante a cortes de luz mediante Mini-UPS.</p>
+          </div>
+
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="font-bold text-slate-900">5. Mejorar la claridad y facilidad de uso de las interacciones (UX):</p>
+            <p class="text-slate-600">Botones táctiles grandes (>48px) para evitar errores de cobro en mostrador; semáforo visual de 3 colores (Verde, Amarillo, Rojo); y menús interactivos guiados en WhatsApp.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="p-2.5 bg-slate-50 border-t border-slate-200 text-right">
+        <button onclick="toggleObjetivosModal()" class="bg-[#1B365D] hover:bg-[#2E5B88] text-white px-4 py-1.5 rounded-lg font-bold text-xs">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DEL PILOTO INTEGRADO REACTIVO -->
+  <script>
+    // SONIDO CHIME POS TERMINAL (SINTÉTICO WEB AUDIO API)
+    function playTerminalChime() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // Re 5
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // La 5
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.45);
+      } catch(e) {}
+    }
+
+    // ESTADO MAESTRO DE INVENTARIO Y APARTADOS (CONFORME AL DOCUMENTO PREVIO)
+    const store = {
+      pwaCantidad: 1,
+      currentFilter: 'todos',
+      currentApSeq: 495,
+      // Datos idénticos a la Hoja de Inventario del documento previo
+      inventario: [
+        { sku: "MAY-F120", marca: "Maybelline", producto: "Base Fit Me Matte", tono: "120 Classic Ivory", precio: 219, fisico: 4, apartados: 1 },
+        { sku: "MAY-F220", marca: "Maybelline", producto: "Base Fit Me Matte", tono: "220 Natural Beige", precio: 219, fisico: 1, apartados: 0 },
+        { sku: "MAY-F310", marca: "Maybelline", producto: "Base Fit Me Matte", tono: "310 Sun Beige", precio: 219, fisico: 0, apartados: 0 },
+        { sku: "BIS-L04", marca: "Bissú", producto: "Labial Matte Tinta", tono: "04 Rojo Pasión", precio: 85, fisico: 8, apartados: 2 },
+        { sku: "BIS-L09", marca: "Bissú", producto: "Labial Matte Tinta", tono: "09 Nude Canela", precio: 85, fisico: 2, apartados: 1 },
+        { sku: "YUY-PC1", marca: "Yuya", producto: "Polvo Compacto Duo", tono: "01 Tono Medio", precio: 195, fisico: 5, apartados: 0 }
+      ],
+      apartadosList: [
+        { id: "card-ap-485", codigo: "#AP-485", cliente: "Sofía Castillo 💅", telefono: "+52 481 389 7712", expira: "⏳ EXPIRA EN 3 HORAS (14:30 hrs)", items: "2x Labial Matte Tinta Bissú", tono: "Tono: 04 Rojo Pasión · Anaquel 2B", total: 170, sku: "BIS-L04", qty: 2, tipo: "expirar" },
+        { id: "card-ap-489", codigo: "#AP-489", cliente: "Mariana López ✨", telefono: "+52 481 102 3456", expira: "🟢 Vigente · Expira en 22 horas", items: "1x Base Maybelline Fit Me Matte", tono: "Tono: 120 Classic Ivory (Piel Clara) · Vitrina 1", total: 219, sku: "MAY-F120", qty: 1, tipo: "recientes" },
+        { id: "card-ap-492", codigo: "#AP-492", cliente: "Valeria Ramos 🌸", telefono: "+52 481 204 9981", expira: "🟢 Vigente · Expira en 23 horas", items: "1x Polvo Compacto Duo Yuya", tono: "Tono: 01 Tono Medio · Anaquel 3A", total: 195, sku: "YUY-PC1", qty: 1, tipo: "recientes" }
+      ]
+    };
+
+    // ACTUALIZAR CONTADORES DINÁMICOS DE APARTADOS (TODOS, POR EXPIRAR, RECIENTES)
+    function updateApartadosCounters() {
+      const total = store.apartadosList.length;
+      const exp = store.apartadosList.filter(a => a.tipo === 'expirar').length;
+      const rec = store.apartadosList.filter(a => a.tipo === 'recientes').length;
+
+      document.getElementById('countTodos').textContent = total;
+      document.getElementById('countPorExpirar').textContent = exp;
+      document.getElementById('countRecientes').textContent = rec;
+
+      const badgePwa = document.getElementById('badgeApartadosPWA');
+      badgePwa.textContent = total;
+      badgePwa.classList.add('scale-125');
+      setTimeout(() => badgePwa.classList.remove('scale-125'), 300);
+    }
+
+    // RENDERIZAR TABLA SHEETS
+    function renderSheetsTable(highlightSku = null) {
+      const tbody = document.getElementById('tablaSheetsBody');
+      tbody.innerHTML = '';
+
+      store.inventario.forEach((item, index) => {
+        // Fórmula matemática =MAX(0, F - G)
+        const disp = Math.max(0, item.fisico - item.apartados);
+        
+        // Semáforo condicional
+        let semaforoBadge = '<span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-bold">🟢 ÓPTIMO</span>';
+        if (disp === 0) {
+          semaforoBadge = '<span class="bg-rose-100 text-rose-800 px-1.5 py-0.2 rounded font-bold">🔴 AGOTADO</span>';
+        } else if (disp <= 2) {
+          semaforoBadge = '<span class="bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold">🟡 BAJO</span>';
+        }
+
+        const tr = document.createElement('tr');
+        const isTarget = (highlightSku === item.sku);
+        tr.className = isTarget ? 'bg-emerald-100 font-bold transition-all duration-700' : (index % 2 === 1 ? 'bg-slate-50' : 'bg-white');
+        
+        tr.innerHTML = `
+          <td class="p-1.5 font-bold text-slate-800">${item.sku}</td>
+          <td class="p-1.5 font-sans">${item.marca}</td>
+          <td class="p-1.5 font-sans font-medium text-slate-900">${item.producto}</td>
+          <td class="p-1.5 font-sans text-slate-600">${item.tono}</td>
+          <td class="p-1.5 text-right font-medium">$${item.precio}.00</td>
+          <td class="p-1.5 text-center bg-blue-50/50 font-bold text-blue-900">${item.fisico}</td>
+          <td class="p-1.5 text-center ${isTarget ? 'bg-amber-200 text-amber-950 font-extrabold animate-pulse' : 'bg-amber-50/50 font-bold text-amber-900'}">${item.apartados}</td>
+          <td class="p-1.5 text-center ${isTarget ? 'bg-emerald-200 text-emerald-950 font-extrabold animate-pulse' : 'bg-emerald-50/50 font-extrabold text-emerald-800'}">${disp}</td>
+          <td class="p-1.5 text-center">${semaforoBadge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Actualizar tarjeta del producto en PWA
+      const baseItem = store.inventario.find(i => i.sku === 'MAY-F120');
+      if (baseItem) {
+        const baseDisp = Math.max(0, baseItem.fisico - baseItem.apartados);
+        const badgeEl = document.getElementById('pwaCardStockDisp');
+        const dotEl = document.getElementById('pwaCardStockDot');
+        const stockBadgeContainer = document.getElementById('pwaCardStockBadge');
+        
+        badgeEl.textContent = `${baseDisp} piezas disponibles`;
+
+        if (baseDisp <= 0) {
+          stockBadgeContainer.className = 'bg-rose-50 text-rose-800 border border-rose-200 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          dotEl.className = 'w-2 h-2 rounded-full bg-rose-500';
+        } else if (baseDisp <= 2) {
+          stockBadgeContainer.className = 'bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          dotEl.className = 'w-2 h-2 rounded-full bg-amber-500';
+        } else {
+          stockBadgeContainer.className = 'bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        }
+      }
+
+      updateApartadosCounters();
+    }
+
+    // REGISTRAR SALIDA DE MOSTRADOR EN 2 TOQUES (BOTÓN ROJO GIGANTE)
+    function registrarSalidaMostrador() {
+      const baseItem = store.inventario.find(i => i.sku === 'MAY-F120');
+      const qty = store.pwaCantidad;
+
+      if (!baseItem || (baseItem.fisico - baseItem.apartados) < qty) {
+        alert("⚠️ ¡Inventario insuficiente! No puedes registrar más piezas de las disponibles en mostrador.");
+        return;
+      }
+
+      // Descontar en base relacional y hoja
+      baseItem.fisico -= qty;
+      renderSheetsTable('MAY-F120');
+
+      // Agregar a últimas salidas
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const listaSalidas = document.getElementById('listaUltimasSalidas');
+      const nuevaFila = document.createElement('div');
+      nuevaFila.className = 'flex justify-between items-center p-1.5 bg-emerald-50 rounded border border-emerald-200 animate-pulse';
+      nuevaFila.innerHTML = `
+        <span class="text-emerald-700 font-bold">${timeStr}</span>
+        <span class="text-slate-800 font-sans font-medium">Base Líquida Fit Me 120</span>
+        <span class="text-rose-600 font-bold bg-white px-1.5 py-0.2 rounded border border-rose-200">-${qty} pz</span>
+      `;
+      listaSalidas.prepend(nuevaFila);
+
+      // Feedback háptico/visual
+      const btn = event.currentTarget;
+      btn.classList.add('scale-95');
+      setTimeout(() => btn.classList.remove('scale-95'), 150);
+
+      // Log en n8n
+      animateN8nPipeline({
+        action: "POS_OUT_SALE",
+        sku: "MAY-F120",
+        qty: qty,
+        remaining_disp: Math.max(0, baseItem.fisico - baseItem.apartados)
+      });
+    }
+
+    // CAMBIAR CANTIDAD STEPPER PWA
+    function cambiarCantidadPWA(delta) {
+      store.pwaCantidad = Math.max(1, Math.min(5, store.pwaCantidad + delta));
+      document.getElementById('pwaCantidadVal').textContent = store.pwaCantidad;
+      document.getElementById('btnReducirQty').textContent = `-${store.pwaCantidad}`;
+    }
+
+    // COBRAR Y ENTREGAR APARTADO EN PWA
+    function cobrarApartadoPWA(cardId, cliente, total, sku, qty) {
+      const item = store.inventario.find(i => i.sku === sku);
+      if (item) {
+        item.fisico -= qty;
+        item.apartados = Math.max(0, item.apartados - qty);
+      }
+
+      store.apartadosList = store.apartadosList.filter(a => a.id !== cardId);
+      renderApartadosCards();
+      renderSheetsTable(sku);
+      alert(`✅ Apartado cobrado a ${cliente} ($${total}.00 MXN). Se entregó la mercancía del anaquel.`);
+
+      animateN8nPipeline({
+        action: "APARTADO_LIQUIDADO",
+        cliente: cliente,
+        sku: sku,
+        status: "DELIVERED"
+      });
+    }
+
+    // CANCELAR APARTADO EN PWA
+    function cancelarApartadoPWA(cardId, sku, qty) {
+      const item = store.inventario.find(i => i.sku === sku);
+      if (item) {
+        item.apartados = Math.max(0, item.apartados - qty);
+      }
+
+      store.apartadosList = store.apartadosList.filter(a => a.id !== cardId);
+      renderApartadosCards();
+      renderSheetsTable(sku);
+      alert("ℹ️ Apartado cancelado. La pieza vuelve a estar disponible para venta inmediata.");
+    }
+
+    // FILTRO DE APARTADOS
+    function filtrarApartados(tipo) {
+      store.currentFilter = tipo;
+      document.getElementById('chipFiltroTodos').className = tipo === 'todos' ? 'px-2.5 py-1 rounded-full bg-[#6B1D2F] text-white font-medium shadow-sm transition' : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition';
+      document.getElementById('chipFiltroExp').className = tipo === 'expirar' ? 'px-2.5 py-1 rounded-full bg-[#6B1D2F] text-white font-medium shadow-sm transition' : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition';
+      document.getElementById('chipFiltroRec').className = tipo === 'recientes' ? 'px-2.5 py-1 rounded-full bg-[#6B1D2F] text-white font-medium shadow-sm transition' : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition';
+
+      renderApartadosCards();
+    }
+
+    // BUSCADOR EN VIVO DE APARTADOS
+    function buscarApartadosTexto() {
+      const query = document.getElementById('searchApartadoInput').value.toLowerCase().trim();
+      const container = document.getElementById('contenedorApartadosPWA');
+      container.innerHTML = '';
+
+      const filtrados = store.apartadosList.filter(a => 
+        a.codigo.toLowerCase().includes(query) || 
+        a.cliente.toLowerCase().includes(query) ||
+        a.items.toLowerCase().includes(query)
+      );
+
+      filtrados.forEach(ap => renderSingleApartadoCard(ap, container));
+    }
+
+    function renderSingleApartadoCard(ap, container, isNew = false) {
+      const div = document.createElement('div');
+      div.id = ap.id;
+      div.className = isNew 
+        ? "bg-emerald-50 border-2 border-emerald-500 rounded-xl p-3 shadow-lg space-y-1.5 transition-all duration-500 card-highlight"
+        : "bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-1.5";
+
+      div.innerHTML = `
+        <div class="flex justify-between items-start">
+          <div class="flex items-center gap-1.5">
+            <span class="${isNew ? 'bg-emerald-600 text-white' : 'bg-pink-100 text-pink-900'} border border-pink-200 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded">${ap.codigo}</span>
+            ${isNew ? '<span class="text-[9px] bg-emerald-200 text-emerald-950 px-1.5 py-0.2 rounded font-bold animate-pulse">¡NUEVO EN VIVO!</span>' : ''}
+          </div>
+          <span class="text-xs font-bold text-slate-900">${ap.cliente}</span>
+        </div>
+        <p class="text-[10px] text-slate-500 font-mono">📱 WA: ${ap.telefono}</p>
+        <div class="${isNew ? 'bg-emerald-100 text-emerald-950 border-emerald-300' : 'bg-amber-50 text-amber-900 border-amber-200'} border rounded px-2 py-0.5 text-[10px] font-mono font-medium w-fit">
+          ${ap.expira}
+        </div>
+        <div class="text-[11px] text-slate-700 pt-1">
+          <p class="font-bold flex justify-between">
+            <span>${ap.items}</span>
+            <span>$${ap.total}.00</span>
+          </p>
+          <p class="text-[10px] text-slate-500">${ap.tono}</p>
+        </div>
+        <div class="flex justify-between items-center pt-1 border-t border-slate-100">
+          <span class="text-[10px] font-bold text-slate-600">TOTAL A COBRAR EN CAJA:</span>
+          <span class="text-xs font-extrabold text-[#BE123C] font-mono">$${ap.total}.00 MXN</span>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button onclick="cobrarApartadoPWA('${ap.id}', '${ap.cliente}', ${ap.total}, '${ap.sku}', ${ap.qty})" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1.5 rounded-lg shadow-sm flex items-center justify-center gap-1">
+            <span>💵</span> Cobrar y Entregar
+          </button>
+          <button onclick="cancelarApartadoPWA('${ap.id}', '${ap.sku}', ${ap.qty})" class="px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-medium py-1.5 rounded-lg">
+            ❌ Cancelar
+          </button>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function renderApartadosCards(newlyAddedId = null) {
+      const container = document.getElementById('contenedorApartadosPWA');
+      container.innerHTML = '';
+
+      const filtrados = store.currentFilter === 'todos' 
+        ? store.apartadosList 
+        : store.apartadosList.filter(a => a.tipo === store.currentFilter);
+
+      filtrados.forEach(ap => {
+        const isNew = (ap.id === newlyAddedId);
+        renderSingleApartadoCard(ap, container, isNew);
+      });
+
+      updateApartadosCounters();
+    }
+
+    // ANIMACIÓN DEL PIPELINE N8N
+    async function animateN8nPipeline(payload) {
+      const nodes = ['n8n-node-1', 'n8n-node-2', 'n8n-node-3', 'n8n-node-4', 'n8n-node-5'];
+      const statusText = document.getElementById('n8nStatusText');
+      const box = document.getElementById('n8nPayloadBox');
+
+      statusText.textContent = "PROCESANDO PAYLOAD...";
+      box.textContent = JSON.stringify(payload, null, 2);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const el = document.getElementById(nodes[i]);
+        el.classList.add('node-active');
+        await new Promise(r => setTimeout(r, 280));
+        el.classList.remove('node-active');
+      }
+
+      statusText.textContent = "SLA: 1.4s (COMPLETADO)";
+    }
+
+    // CHATBOT WHATSAPP
+    function enviarMensajeWA(texto) {
+      document.getElementById('waInputText').value = texto;
+      enviarMensajeUsuarioWA();
+    }
+
+    // METADATOS MAESTROS DEL DATASHEET DE PRODUCTOS (ALINEADO A LA HOJA SHEETS)
+    const SKU_META = {
+      'MAY-F120': {
+        categoria: 'Base Líquida',
+        marca: 'Maybelline New York',
+        producto: 'Base Fit Me Matte',
+        tono: '120 Classic Ivory',
+        color: '#D8A679',
+        precio: 219,
+        ubicacion: 'Vitrina 1',
+        desc: 'Fórmula matificante con micropolvos que absorben el brillo y minimizan poros.'
+      },
+      'MAY-F220': {
+        categoria: 'Base Líquida',
+        marca: 'Maybelline New York',
+        producto: 'Base Fit Me Matte',
+        tono: '220 Natural Beige',
+        color: '#C68B59',
+        precio: 219,
+        ubicacion: 'Vitrina 1',
+        desc: 'Tono medio cálido natural, acabado aterciopelado sin sensación pesada.'
+      },
+      'MAY-F310': {
+        categoria: 'Base Líquida',
+        marca: 'Maybelline New York',
+        producto: 'Base Fit Me Matte',
+        tono: '310 Sun Beige',
+        color: '#9E6A3B',
+        precio: 219,
+        ubicacion: 'Vitrina 1',
+        desc: 'Tono bronceado cálido. Cobertura ligera y uniforme.'
+      },
+      'BIS-L04': {
+        categoria: 'Labial Matte',
+        marca: 'Bissú Cosméticos',
+        producto: 'Labial Matte Tinta',
+        tono: '04 Rojo Pasión',
+        color: '#BE123C',
+        precio: 85,
+        ubicacion: 'Anaquel 2B',
+        desc: 'Larga duración intransferible de acabado mate sedoso y color intenso.'
+      },
+      'BIS-L09': {
+        categoria: 'Labial Matte',
+        marca: 'Bissú Cosméticos',
+        producto: 'Labial Matte Tinta',
+        tono: '09 Nude Canela',
+        color: '#A0522D',
+        precio: 85,
+        ubicacion: 'Anaquel 2B',
+        desc: 'Tono nude cálido ideal para uso diario de alta fijación.'
+      },
+      'YUY-PC1': {
+        categoria: 'Polvo Sellador',
+        marca: 'Bailando Juntos by Yuya',
+        producto: 'Polvo Compacto Duo',
+        tono: '01 Tono Medio',
+        color: '#DEB887',
+        precio: 195,
+        ubicacion: 'Anaquel 3A',
+        desc: 'Incluye espejo y aplicador; sella el maquillaje controlando oleosidad todo el día.'
+      }
+    };
+
+    function generateCatalogHTML() {
+      let cardsHtml = '';
+
+      store.inventario.forEach(item => {
+        const meta = SKU_META[item.sku] || {
+          categoria: 'Cosmético',
+          marca: item.marca,
+          producto: item.producto,
+          tono: item.tono,
+          color: '#cbd5e1',
+          precio: item.precio,
+          ubicacion: 'Mostrador',
+          desc: ''
+        };
+        const disp = Math.max(0, item.fisico - item.apartados);
+
+        if (disp > 0) {
+          cardsHtml += `
+            <div class="p-2 bg-white rounded-lg border border-slate-200 shadow-2xs hover:border-[#BE123C] transition">
+              <div class="flex items-start justify-between gap-1">
+                <div>
+                  <span class="text-[9px] font-bold text-[#BE123C] uppercase tracking-wider">${meta.marca}</span>
+                  <h4 class="font-bold text-slate-900 text-xs">${meta.producto}</h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/10 shrink-0" style="background-color: ${meta.color};"></span>
+                    <span class="text-[10px] text-slate-700">Tono: <strong>${meta.tono}</strong></span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-bold text-slate-900 font-mono text-xs">$${item.precio}.00</span>
+                  <div class="text-[9px] font-bold font-mono text-emerald-700">🟢 ${disp} disp.</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 mt-2">
+                <button onclick="enviarMensajeWA('¡Sí, apartar ${meta.producto} Tono ${meta.tono.split(' ')[0]} por 24h!')" class="bg-[#128C7E] hover:bg-[#075E54] text-white py-1.5 px-1.5 rounded-md font-bold text-[10px] shadow-2xs transition flex items-center justify-center gap-1 active:scale-98">
+                  <span>🛍️</span> Apartar ($${item.precio})
+                </button>
+                <button onclick="enviarMensajeWA('¿Tienen ${meta.producto} Tono ${meta.tono.split(' ')[0]}?')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 px-1.5 rounded-md font-medium text-[10px] transition flex items-center justify-center gap-1">
+                  <span>🔍</span> Consultar
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          cardsHtml += `
+            <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 opacity-70">
+              <div class="flex items-start justify-between gap-1">
+                <div>
+                  <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">${meta.marca}</span>
+                  <h4 class="font-bold text-slate-700 text-xs">${meta.producto}</h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/10 shrink-0" style="background-color: ${meta.color};"></span>
+                    <span class="text-[10px] text-slate-500">Tono: ${meta.tono}</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-bold text-slate-500 font-mono text-xs">$${item.precio}.00</span>
+                  <div class="text-[9px] font-bold font-mono text-rose-600">🔴 Agotado</div>
+                </div>
+              </div>
+              <div class="w-full mt-1.5 bg-slate-200/80 text-slate-500 py-1 px-2 rounded text-center text-[10px] font-medium">
+                Sin existencias en mostrador (resurtido próximo)
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      return `
+        <div class="space-y-2 text-xs">
+          <!-- Banner encabezado catálogo -->
+          <div class="bg-gradient-to-r from-[#1e293b] to-[#0f172a] text-white p-2.5 rounded-lg shadow-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 font-bold text-xs">
+                <span>📖</span> Catálogo Oficial (Invierno 2026)
+              </div>
+              <span class="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.2 rounded font-mono font-bold">STOCK EN VIVO</span>
+            </div>
+            <p class="text-[10px] text-slate-300 mt-1 leading-snug">
+              Puedes apartar de inmediato cualquiera de los productos disponibles del mostrador:
+            </p>
+          </div>
+
+          <!-- Listado deslizable de productos del datasheet -->
+          <div class="space-y-1.5 max-h-80 overflow-y-auto pr-0.5 custom-scroll">
+            ${cardsHtml}
+          </div>
+
+          <!-- Tarjeta de PDF -->
+          <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-[11px]">
+            <div>
+              <p class="font-bold text-slate-800">Catalogo_Cosmeticos_2026.pdf</p>
+              <p class="text-[9px] text-slate-400 font-mono">PDF completo · 12 páginas · 2.1 MB</p>
+            </div>
+            <span class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-bold">Descargar</span>
+          </div>
+
+          <p class="text-[10px] text-slate-500 italic">
+            📍 Calle Miguel Hidalgo #216, Zona Centro. Todos los apartados quedan reservados por 24 horas exactas en caja.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderSuggestedAlternatives(excludedSku) {
+      const alternatives = store.inventario.filter(i => i.sku !== excludedSku && (i.fisico - i.apartados) > 0).slice(0, 3);
+      if (alternatives.length === 0) return '<p class="text-[10px] text-slate-500 italic">No hay otros cosméticos disponibles en este momento.</p>';
+
+      return alternatives.map(item => {
+        const meta = SKU_META[item.sku];
+        const disp = item.fisico - item.apartados;
+        return `
+          <div class="flex items-center justify-between bg-white/95 p-1.5 rounded border border-amber-200 shadow-2xs">
+            <div>
+              <span class="font-medium text-slate-800">${meta.producto} · <strong>${meta.tono}</strong></span>
+              <p class="text-[10px] text-slate-500">${meta.marca} · $${item.precio}.00</p>
+            </div>
+            <button onclick="enviarMensajeWA('¡Sí, apartar ${meta.producto} Tono ${meta.tono.split(' ')[0]} por 24h!')" class="bg-[#128C7E] hover:bg-[#075E54] text-white px-2 py-1 rounded text-[10px] font-bold shadow-2xs transition">
+              Apartar (${disp} disp)
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function enviarMensajeUsuarioWA() {
+      const input = document.getElementById('waInputText');
+      const texto = input.value.trim();
+      if (!texto) return;
+      input.value = '';
+
+      const history = document.getElementById('waChatHistory');
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Burbuja de usuario
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex justify-end';
+      userDiv.innerHTML = `
+        <div class="bg-[#DCF8C6] rounded-lg rounded-tr-none p-2.5 max-w-[85%] shadow-sm border border-emerald-200">
+          <p class="text-slate-800 leading-relaxed text-xs">${escapeHtml(texto)}</p>
+          <div class="text-[9px] text-slate-500 text-right font-mono mt-1">${timeStr} ✓✓</div>
+        </div>
+      `;
+      history.appendChild(userDiv);
+      history.scrollTop = history.scrollHeight;
+
+      // DETECTAR INTENCIÓN Y PRODUCTO OBJETIVO EN EL CATÁLOGO
+      const textoLower = texto.toLowerCase();
+      const isApartado = textoLower.includes('apartar') || textoLower.includes('reserva') || textoLower.includes('aparta');
+      const isCatalogo = textoLower.includes('catálogo') || textoLower.includes('catalogo') || 
+                         textoLower.includes('productos') || textoLower.includes('lista') || 
+                         textoLower.includes('menu') || textoLower.includes('menú') ||
+                         textoLower.includes('datasheet') || textoLower.includes('que tienen') ||
+                         textoLower.includes('qué tienen') || textoLower.includes('mostrar');
+
+      // Mapeo dinámico y robusto de SKU según la consulta
+      let targetSku = 'MAY-F120';
+      if (textoLower.includes('220')) {
+        targetSku = 'MAY-F220';
+      } else if (textoLower.includes('310')) {
+        targetSku = 'MAY-F310';
+      } else if (textoLower.includes('09') || textoLower.includes('canela') || textoLower.includes('nude')) {
+        targetSku = 'BIS-L09';
+      } else if (textoLower.includes('04') || textoLower.includes('pasión') || textoLower.includes('pasion') || textoLower.includes('rojo') || textoLower.includes('bissu') || textoLower.includes('bissú') || textoLower.includes('labial')) {
+        targetSku = 'BIS-L04';
+      } else if (textoLower.includes('yuya') || textoLower.includes('polvo') || textoLower.includes('compacto')) {
+        targetSku = 'YUY-PC1';
+      } else if (textoLower.includes('120') || textoLower.includes('fit me') || textoLower.includes('base') || textoLower.includes('maybelline')) {
+        targetSku = 'MAY-F120';
+      }
+
+      // Verificación en vivo en el catálogo de inventario (PostgreSQL ACID)
+      const targetItem = store.inventario.find(i => i.sku === targetSku);
+      const metaItem = SKU_META[targetSku] || { marca: targetItem.marca, producto: targetItem.producto, tono: targetItem.tono, precio: targetItem.precio, ubicacion: 'Vitrina 1', desc: '' };
+      const stockDisp = Math.max(0, targetItem.fisico - targetItem.apartados);
+
+      // Animar pipeline de n8n con el resultado de la verificación
+      if (isApartado) {
+        if (stockDisp > 0) {
+          animateN8nPipeline({
+            meta_event: "messages.upsert",
+            sender: "+52 481 102 3456",
+            intent: "CREATE_APARTADO_TRANSACTION",
+            sku_lock: targetSku,
+            producto: targetItem.producto,
+            stock_check: {
+              fisico: targetItem.fisico,
+              apartados_previos: targetItem.apartados,
+              disponible: stockDisp,
+              lock_type: "SELECT_FOR_UPDATE_ACID"
+            },
+            status: "APPROVED_200_OK",
+            assigned_folio: `#AP-${store.currentApSeq + 1}`
+          });
+        } else {
+          animateN8nPipeline({
+            meta_event: "messages.upsert",
+            sender: "+52 481 102 3456",
+            intent: "CREATE_APARTADO_TRANSACTION",
+            sku_lock: targetSku,
+            stock_check: {
+              fisico: targetItem.fisico,
+              apartados_activos: targetItem.apartados,
+              disponible: 0,
+              lock_type: "SELECT_FOR_UPDATE_ACID"
+            },
+            status: "REJECTED_ZERO_STOCK",
+            action: "ROLLBACK_PREVENT_OVERSELL"
+          });
+        }
+      } else if (isCatalogo) {
+        animateN8nPipeline({
+          meta_event: "messages.upsert",
+          sender: "+52 481 102 3456",
+          intent: "QUERY_CATALOG_FULL_DATASHEET",
+          items_disponibles: store.inventario.filter(i => (i.fisico - i.apartados) > 0).length,
+          status: "CATALOG_DISPATCHED"
+        });
+      } else {
+        animateN8nPipeline({
+          meta_event: "messages.upsert",
+          sender: "+52 481 102 3456",
+          intent: "QUERY_PRODUCT_STOCK",
+          sku: targetSku,
+          disponibles: stockDisp,
+          status: "QUERY_SUCCESS"
+        });
+      }
+
+      // Simular latencia de n8n (<2 segundos SLA)
+      await new Promise(r => setTimeout(r, 1100));
+
+      // LÓGICA DE RESPUESTA DEL BOT
+      let botHtml = '';
+
+      // CASO 1: CLIENTA DESEA APARTAR
+      if (isApartado) {
+        if (stockDisp > 0) {
+          // ========================================================
+          // SUB-CASO 1A: SÍ HAY STOCK -> CONFIRMAR APARTADO Y REGISTRAR EN PWA
+          // ========================================================
+          targetItem.apartados += 1;
+          store.currentApSeq++;
+          const nuevoCodigo = `#AP-${store.currentApSeq}`;
+          const nuevoId = `card-ap-${store.currentApSeq}`;
+
+          const nuevoApartadoObj = {
+            id: nuevoId,
+            codigo: nuevoCodigo,
+            cliente: "Mariana López (WhatsApp)",
+            telefono: "+52 481 102 3456",
+            expira: "🟢 Vigente · Expira en 24h 00m",
+            items: `1x ${targetItem.producto}`,
+            tono: `Tono: ${targetItem.tono} · ${metaItem.ubicacion}`,
+            total: targetItem.precio,
+            sku: targetSku,
+            qty: 1,
+            tipo: "recientes"
+          };
+
+          store.apartadosList.unshift(nuevoApartadoObj);
+
+          // 1. Sonido de campana POS
+          try { playTerminalChime(); } catch(e) { console.warn(e); }
+
+          // 2. Banner de notificación en PWA
+          try {
+            const toast = document.getElementById('alertaApartadoEnVivo');
+            if (toast) {
+              document.getElementById('toastFolio').textContent = nuevoCodigo;
+              document.getElementById('toastTexto').textContent = `Mariana López apartó 1x ${targetItem.producto} (${targetItem.tono}) por WhatsApp.`;
+              toast.classList.remove('hidden');
+              setTimeout(() => toast.classList.add('hidden'), 5500);
+            }
+          } catch(e) { console.warn(e); }
+
+          // 3. Cambiar a pestaña de Apartados para visualización inmediata en mostrador
+          try { switchPwaTab(2); } catch(e) { console.warn(e); }
+
+          // 4. Renderizar tarjetas actualizadas y tabla Sheets
+          try { renderApartadosCards(nuevoId); } catch(e) { console.warn(e); }
+          try { renderSheetsTable(targetSku); } catch(e) { console.warn(e); }
+
+          // 5. Scroll suave al apartado recién insertado
+          try {
+            const newCardEl = document.getElementById(nuevoId);
+            if (newCardEl) {
+              newCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          } catch(e) { console.warn(e); }
+
+          const nuevoDisp = Math.max(0, targetItem.fisico - targetItem.apartados);
+
+          botHtml = `
+            <div class="space-y-2 text-xs">
+              <p class="font-bold text-emerald-800 flex items-center gap-1.5">
+                <span>🎉</span> ¡APARTADO CONFIRMADO CON ÉXITO!
+              </p>
+              <div class="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200 font-mono text-[11px] space-y-1">
+                <div class="flex justify-between border-b border-emerald-200 pb-1">
+                  <span>CÓDIGO DE RETIRO:</span>
+                  <strong class="text-emerald-950 font-bold text-xs">${nuevoCodigo}</strong>
+                </div>
+                <p class="pt-0.5">Producto: <strong>${targetItem.producto}</strong></p>
+                <p>Tono: <strong>${targetItem.tono}</strong></p>
+                <p>Total a liquidar: <strong class="text-slate-900">$${targetItem.precio}.00 MXN</strong></p>
+                <p class="text-emerald-700 font-bold">Vigencia: 24 Horas Exactas</p>
+                <p class="text-slate-500 text-[10px]">Ubicación en mostrador: ${metaItem.ubicacion}</p>
+              </div>
+              <p class="text-[11px] text-slate-600">
+                📍 Muestra este código en mostrador en <strong>Calle Miguel Hidalgo #216, Zona Centro</strong>. ¡Ya quedó registrado en caja en tiempo real!
+              </p>
+              <div class="p-1.5 bg-emerald-100/60 rounded text-[10px] text-emerald-800 flex items-center justify-between font-mono">
+                <span>Existencias restantes en mostrador:</span>
+                <strong>${nuevoDisp} pzas</strong>
+              </div>
+              <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="w-full mt-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 px-2 rounded-lg font-medium text-[11px] transition flex items-center justify-center gap-1">
+                <span>📖</span> Ver otros productos del catálogo
+              </button>
+            </div>
+          `;
+
+        } else {
+          // ========================================================
+          // SUB-CASO 1B: SIN STOCK -> RECHAZO DE APARTADO Y ALTERNATIVAS
+          // ========================================================
+          botHtml = `
+            <div class="space-y-2 text-xs">
+              <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-lg shadow-sm">
+                <p class="font-bold text-rose-800 flex items-center gap-1.5 text-xs">
+                  <span>🚫</span> NO SE PUDO APARTAR: SIN EXISTENCIAS
+                </p>
+                <p class="text-slate-700 mt-1 leading-relaxed">
+                  Disculpa Mariana, acabamos de verificar el <strong>catálogo e inventario en tiempo real</strong> y el producto <strong>${targetItem.producto} (${targetItem.tono})</strong> ya <strong>no cuenta con piezas disponibles para apartar</strong>.
+                </p>
+                <div class="mt-2 p-2 bg-rose-100/80 rounded border border-rose-200 text-[11px] text-rose-950 font-mono space-y-0.5">
+                  <div class="flex justify-between">
+                    <span>Stock físico en tienda:</span>
+                    <strong>${targetItem.fisico} piezas</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Apartados activos vigentes:</span>
+                    <strong class="text-amber-800">${targetItem.apartados} piezas</strong>
+                  </div>
+                  <div class="flex justify-between border-t border-rose-200 pt-0.5 font-bold">
+                    <span>Disponibilidad neta actual:</span>
+                    <strong class="text-rose-700">0 piezas (AGOTADO)</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-amber-50/80 border border-amber-200 p-2.5 rounded-lg space-y-1.5 shadow-sm">
+                <p class="font-semibold text-amber-900 text-[11px] flex items-center gap-1">
+                  <span>💡</span> Otros productos disponibles en el catálogo:
+                </p>
+                <div class="space-y-1 text-[11px]">
+                  ${renderSuggestedAlternatives(targetSku)}
+                </div>
+                <div class="pt-1 flex gap-1.5">
+                  <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="flex-1 bg-slate-700 hover:bg-slate-800 text-white py-1.5 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 shadow-sm">
+                    <span>📖</span> Ver Catálogo Completo
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-[10px] text-slate-500 italic">
+                🔒 Autemia Cloud Engine: La validación ACID de PostgreSQL bloqueó la solicitud para garantizar cero sobreventas en mostrador.
+              </p>
+            </div>
+          `;
+        }
+
+      // CASO 2: SOLICITUD DEL CATÁLOGO COMPLETO (TODOS LOS PRODUCTOS DEL DATASHEET)
+      } else if (isCatalogo) {
+        botHtml = generateCatalogHTML();
+
+      // CASO 3: CONSULTA DE UN PRODUCTO ESPECÍFICO DEL DATASHEET
+      } else if (
+        textoLower.includes('base') || textoLower.includes('fit me') || textoLower.includes('120') || 
+        textoLower.includes('220') || textoLower.includes('310') || textoLower.includes('maybelline') || 
+        textoLower.includes('tono') || textoLower.includes('labial') || textoLower.includes('tinta') || 
+        textoLower.includes('bissu') || textoLower.includes('bissú') || textoLower.includes('yuya') || 
+        textoLower.includes('polvo') || textoLower.includes('compacto') || textoLower.includes('stock') ||
+        textoLower.includes('precio') || textoLower.includes('cuanto') || textoLower.includes('cuánto')
+      ) {
+        const itemCons = targetItem;
+        const meta = metaItem;
+        const dispCons = Math.max(0, itemCons.fisico - itemCons.apartados);
+
+        if (dispCons > 0) {
+          botHtml = `
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-1.5">
+                <span class="text-[9px] font-bold text-[#BE123C] uppercase tracking-wider">${meta.marca}</span>
+                <p class="font-bold text-slate-900 text-xs">${meta.producto}</p>
+                <div class="flex items-center gap-1.5 bg-amber-50/70 border border-amber-200 px-2 py-0.5 rounded text-[11px] w-fit">
+                  <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/10 shrink-0" style="background-color: ${meta.color};"></span>
+                  <span>Tono: <strong>${meta.tono}</strong></span>
+                </div>
+                <p class="text-[10px] text-slate-500 leading-snug">${meta.desc}</p>
+                <div class="flex justify-between items-center pt-1.5 border-t border-slate-100">
+                  <span class="text-slate-700 font-medium text-xs">Precio: <strong class="text-slate-900 font-bold font-mono">$${itemCons.precio}.00 MXN</strong></span>
+                  <span class="text-emerald-700 font-bold font-mono text-[11px]">🟢 ${dispCons} ${dispCons === 1 ? 'disponible' : 'disponibles'}</span>
+                </div>
+              </div>
+              <button onclick="enviarMensajeWA('¡Sí, apartar ${meta.producto} Tono ${meta.tono.split(' ')[0]} por 24h!')" class="w-full bg-[#128C7E] hover:bg-[#075E54] text-white py-2 px-3 rounded-lg font-bold text-xs shadow transition active:scale-98 flex items-center justify-center gap-1.5">
+                <span>🛍️</span>
+                <span>Apartar 1 pieza por 24 horas ($${itemCons.precio}.00)</span>
+              </button>
+              <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 px-2 rounded-lg font-medium text-[11px] transition flex items-center justify-center gap-1">
+                <span>📖</span> Ver otros productos del catálogo
+              </button>
+            </div>
+          `;
+        } else {
+          botHtml = `
+            <div class="space-y-2 text-xs">
+              <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-lg shadow-sm">
+                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">${meta.marca}</span>
+                <p class="font-bold text-slate-900 text-xs">${meta.producto}</p>
+                <div class="flex items-center gap-1.5 bg-rose-100/70 border border-rose-200 px-2 py-0.5 rounded text-[11px] w-fit mt-1">
+                  <span>Tono: <strong>${meta.tono}</strong></span>
+                </div>
+                <p class="text-rose-700 font-bold font-mono mt-1.5">🔴 0 piezas disponibles (AGOTADO)</p>
+                <p class="text-slate-600 text-[11px] mt-0.5 leading-relaxed">
+                  ${itemCons.fisico > 0 
+                    ? `Actualmente las ${itemCons.fisico} piezas físicas de la tienda ya han sido apartadas por otras clientas.` 
+                    : 'Sin existencias físicas en bodega en este momento.'}
+                </p>
+              </div>
+              <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 space-y-1.5 shadow-sm">
+                <p class="font-bold text-amber-900 text-[11px] flex items-center gap-1">
+                  <span>💡</span> Otros productos disponibles en el catálogo:
+                </p>
+                <div class="space-y-1 text-[11px]">
+                  ${renderSuggestedAlternatives(targetSku)}
+                </div>
+                <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="w-full mt-1 bg-slate-700 hover:bg-slate-800 text-white py-1.5 px-2 rounded text-[10px] font-bold transition flex items-center justify-center gap-1">
+                  <span>📖</span> Ver Catálogo Completo
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+      // CASO 4: UBICACIÓN Y HORARIOS
+      } else if (textoLower.includes('ubicación') || textoLower.includes('ubicados') || textoLower.includes('donde') || textoLower.includes('dirección') || textoLower.includes('direccion') || textoLower.includes('horario')) {
+        botHtml = `
+          <div class="space-y-1 text-xs">
+            <p class="font-bold text-slate-900">📍 Divas Accesorios · Tienda Física</p>
+            <p class="text-slate-700">Estamos en: <strong>Calle Miguel Hidalgo #216, Zona Centro</strong>, casi esquina con Morelos, Ciudad Valles, S.L.P.</p>
+            <p class="text-slate-600">⏰ Horario: Lunes a Sábado de 9:00 AM a 8:00 PM.</p>
+            <div class="pt-1">
+              <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="w-full bg-[#128C7E] text-white py-1.5 px-2 rounded font-bold text-[11px] flex items-center justify-center gap-1">
+                <span>📖</span> Ver Productos Disponibles
+              </button>
+            </div>
+          </div>
+        `;
+
+      // CASO DEFAULT
+      } else {
+        botHtml = `
+          <div class="space-y-1.5 text-xs">
+            <p class="text-slate-700">¡Hola! En Divas Accesorios puedes consultar stock en tiempo real o apartar por 24 horas:</p>
+            <div class="pt-1 flex flex-col gap-1.5">
+              <button onclick="enviarMensajeWA('¿Tienen catálogo en PDF?')" class="bg-[#128C7E] text-white py-1.5 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1">
+                <span>📖</span> Ver Catálogo Completo
+              </button>
+              <button onclick="enviarMensajeWA('¿Tienen la Base Fit Me Tono 120?')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 py-1.5 px-2 rounded-lg font-medium text-[11px] flex items-center justify-center gap-1">
+                <span>🧴</span> Consultar Base Fit Me
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Renderizar burbuja del bot
+      const botDiv = document.createElement('div');
+      botDiv.className = 'flex justify-start';
+      botDiv.innerHTML = `
+        <div class="bg-white rounded-lg rounded-tl-none p-2.5 max-w-[90%] shadow-sm border border-slate-200">
+          ${botHtml}
+          <div class="text-[9px] text-slate-400 text-right font-mono mt-1.5">${timeStr}</div>
+        </div>
+      `;
+      history.appendChild(botDiv);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function switchPwaTab(tabNum) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`pwaTabBtn${i}`);
+        const content = document.getElementById(`pwaTabContent${i}`);
+        if (btn && content) {
+          if (i === tabNum) {
+            btn.className = 'flex-1 py-1.5 rounded-lg bg-white shadow-sm text-[#6B1D2F] font-bold text-center transition flex items-center justify-center gap-1.5 relative';
+            content.classList.remove('hidden');
+          } else {
+            btn.className = 'flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-center transition flex items-center justify-center gap-1.5 relative';
+            content.classList.add('hidden');
+          }
+        }
+      }
+    }
+
+    // CERRAR BANNER TOAST DE APARTADO EN VIVO
+    function cerrarToastApartado() {
+      const toast = document.getElementById('alertaApartadoEnVivo');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    // SELECTOR DE VISTAS (ENFOQUE DE PANTALLA)
+    function setViewMode(mode) {
+      const pwa = document.getElementById('panelPWA');
+      const n8n = document.getElementById('panelN8N');
+      const wa = document.getElementById('panelWA');
+      const grid = document.getElementById('mainGrid');
+
+      const btns = ['viewBtnAll', 'viewBtnPwa', 'viewBtnN8n', 'viewBtnWa'];
+      btns.forEach(b => {
+        const el = document.getElementById(b);
+        if (el) el.className = 'px-2 py-1 rounded text-slate-300 hover:text-white transition flex items-center gap-1';
+      });
+
+      if (mode === 'all') {
+        const btn = document.getElementById('viewBtnAll');
+        if (btn) btn.className = 'px-2 py-1 rounded bg-[#2E5B88] text-white font-bold transition flex items-center gap-1';
+        grid.className = 'flex-1 p-2 sm:p-3 ecosystem-grid grid grid-cols-1 lg:grid-cols-3 gap-3 overflow-hidden min-h-0';
+        pwa.classList.remove('hidden');
+        pwa.className = 'bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300 relative';
+        n8n.classList.remove('hidden');
+        n8n.className = 'bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300';
+        wa.classList.remove('hidden');
+        wa.className = 'bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden min-w-0 transition-all duration-300';
+      } else if (mode === 'pwa') {
+        const btn = document.getElementById('viewBtnPwa');
+        if (btn) btn.className = 'px-2 py-1 rounded bg-[#6B1D2F] text-white font-bold transition flex items-center gap-1';
+        grid.className = 'flex-1 p-2 sm:p-3 flex justify-center items-stretch overflow-y-auto min-h-0';
+        pwa.classList.remove('hidden');
+        pwa.className = 'max-w-xl w-full bg-white rounded-xl shadow-md border border-slate-200 flex flex-col overflow-hidden transition-all duration-300 relative h-full';
+        n8n.classList.add('hidden');
+        wa.classList.add('hidden');
+      } else if (mode === 'n8n') {
+        const btn = document.getElementById('viewBtnN8n');
+        if (btn) btn.className = 'px-2 py-1 rounded bg-[#2E5B88] text-white font-bold transition flex items-center gap-1';
+        grid.className = 'flex-1 p-2 sm:p-3 flex justify-center items-stretch overflow-y-auto min-h-0';
+        n8n.classList.remove('hidden');
+        n8n.className = 'max-w-2xl w-full bg-white rounded-xl shadow-md border border-slate-200 flex flex-col overflow-hidden transition-all duration-300 h-full';
+        pwa.classList.add('hidden');
+        wa.classList.add('hidden');
+      } else if (mode === 'wa') {
+        const btn = document.getElementById('viewBtnWa');
+        if (btn) btn.className = 'px-2 py-1 rounded bg-[#075E54] text-white font-bold transition flex items-center gap-1';
+        grid.className = 'flex-1 p-2 sm:p-3 flex justify-center items-stretch overflow-y-auto min-h-0';
+        wa.classList.remove('hidden');
+        wa.className = 'max-w-md w-full bg-white rounded-xl shadow-md border border-slate-200 flex flex-col overflow-hidden transition-all duration-300 h-full';
+        pwa.classList.add('hidden');
+        n8n.classList.add('hidden');
+      }
+    }
+
+function reiniciarChatWA() {
+      location.reload();
+    }
+
+    function toggleObjetivosModal() {
+      document.getElementById('modalObjetivos').classList.toggle('hidden');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+    }
+
+    // INICIALIZACIÓN
+    renderSheetsTable();
+    renderApartadosCards();
+  </script>
+</body>
+</html>
