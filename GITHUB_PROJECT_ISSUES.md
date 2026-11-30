@@ -16,7 +16,7 @@ Para tu demostración docente y gestión ágil del sprint, organiza el tablero d
 | **`🧪 En Pruebas / QA`** | **2** | • **Issue #10**: [BOT] Manejo Automatizado de Falta de Stock<br>• **Issue #14**: [QA] Pruebas de Estrés y Cero Sobreventas | La lógica está codificada en el simulador interactivo y se encuentra en validación de estrés con 4 peticiones simultáneas sobre MAY-F120. |
 | **`⚙️ En Progreso`** | **2** | • **Issue #11**: [BOT] Despliegue de Catálogo Interactivo Completo<br>• **Issue #15**: [DEPLOY] Despliegue en GitHub Pages | El catálogo base está operativo; se están ajustando datasheets adicionales y activando el flujo de GitHub Actions para el link público. |
 | **`📌 Por Hacer / To Do`** | **1** | • **Issue #13**: [PWA] Bandeja de Gestión de Apartados en Vivo con Temporizador | La vista del mostrador ya descuenta stock; la bandeja de pendientes con expiración visual a 24 horas está programada para la siguiente iteración. |
-| **`📋 Backlog`** | **2** | • **Issue #16**: [FEAT] Pasarela de Pagos (Stripe/Mercado Pago)<br>• **Issue #17**: [HARDWARE] Lector Láser USB y Ticketera ESC/POS | Mejoras fuera del alcance del MVP piloto; contempladas para la Fase de Expansión Comercial. |
+| **`📋 Backlog`** | **2** | • **Issue #16**: [FEAT] Reportes de Ventas y Cortes de Turno<br>• **Issue #17**: [HARDWARE] Lector Láser USB y Ticketera ESC/POS | Mejoras fuera del alcance del MVP piloto; contempladas para la Fase de Expansión Comercial. |
 
 ---
 
@@ -264,13 +264,13 @@ Para tu demostración docente y gestión ágil del sprint, organiza el tablero d
 
 ## 🔹 ÉPICA 6: BACKLOG DE EXPANSIÓN FUTURA (POST-LANZAMIENTO)
 
-### Issue #16: [FEAT] Pasarela de Pagos en Línea (Stripe / Mercado Pago) para Cobro de Anticipos
-- **Módulo**: Innovación Comercial
+### Issue #16: [FEAT] Módulo de Analítica Comercial y Reportería de Cortes de Turno
+- **Módulo**: Gestión/BI
 - **Prioridad**: P2 (Media)
-- **Estimación**: 30.0 horas PERT
+- **Estimación**: 20.0 horas PERT
 - **Estado Kanban**: `📋 Backlog`
 - **Descripción**:
-  Permitir que las clientas que apartan productos puedan pagar un anticipo del 20% o el total mediante link de pago generado directamente en la conversación de WhatsApp.
+  Generar estadísticas automáticas de rotación de tonos y marcas más vendidas, así como reportes de balance por turno para el corte de caja físico en mostrador sin requerir pasarelas externas.
 
 ### Issue #17: [HARDWARE] Integración con Lector Láser USB Físico y Ticketera Térmica ESC/POS
 - **Módulo**: Terminal PWA / Hardware
